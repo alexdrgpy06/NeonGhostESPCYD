@@ -28,6 +28,7 @@ public:
     void bleFlood();       // Mass fake device advertising
     void airTagSpam();     // Fake AirTag/FindMy beacons
     void swiftPair();      // Windows Swift Pair popup
+    void btDeauth();       // Bluetooth disruption (speaker focus)
     void stopAttack();     // Stop any running attack
     
     bool isAttacking();
