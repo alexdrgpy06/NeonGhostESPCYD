@@ -535,13 +535,13 @@ void handleTouch(int tx, int ty) {
         } else if (tx >= 85 && tx < 155) {
             // ATTACK - Execute random available ability
             int maxAbilities = petStats.stats.stage + 1;
-            if (maxAbilities > ABILITY_COUNT) maxAbilities = ABILITY_COUNT;
+            if (maxAbilities > POWER_COUNT) maxAbilities = POWER_COUNT;
             
             // Find affordable abilities
-            int affordable[ABILITY_COUNT];
+            int affordable[POWER_COUNT];
             int count = 0;
             for (int i = 0; i < maxAbilities; i++) {
-                if (petStats.stats.mp >= abilities[i].mpCost) {
+                if (petStats.stats.mp >= POWERS[i].baseMpCost) {
                     affordable[count++] = i;
                 }
             }
@@ -549,12 +549,12 @@ void handleTouch(int tx, int ty) {
             if (count > 0) {
                 // Pick random affordable ability
                 int pick = affordable[random(0, count)];
-                petStats.stats.mp -= abilities[pick].mpCost;
+                petStats.stats.mp -= POWERS[pick].baseMpCost;
                 petStats.addXP(XP_AUTO_ATTACK * 2); // Bonus XP for manual attack
                 
                 creature.triggerAnimation(ANIM_ATTACK, 1500);
                 
-                setStatus("ATTACK!", abilities[pick].name, C_BLUE);
+                setStatus("ATTACK!", POWERS[pick].name, C_BLUE);
                 game.topBarDirty = true;
             } else {
                 setStatus("LOW MP!", "Need more power...", C_RED);
